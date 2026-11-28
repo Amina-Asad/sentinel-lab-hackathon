@@ -199,3 +199,5 @@ def create_app(test_config=None):
         return redirect(url_for("admin_dashboard"))
 
     return app
+
+app = create_app()
