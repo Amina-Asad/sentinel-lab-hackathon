@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="topbar"><div class="breadcrumb"><span>LAB</span><i>/</i><strong>Evidence</strong></div><div class="top-actions"><a class="button secondary" href="{{ url_for('export_json') }}">JSON</a><a class="button secondary" href="{{ url_for('export_csv') }}">CSV</a></div></header>
+<section class="page-heading compact"><p class="kicker">Recorded outcomes</p><h1>Evidence<br><em>archive.</em></h1></section>
+<section class="results-table"><table><thead><tr><th>ID</th><th>Module</th><th>Status</th><th>Verdict</th><th>HTTP</th><th>Target</th><th>Timestamp</th></tr></thead><tbody>{% for run in runs %}<tr><td><code>#{{ '%04d'|format(run.id) }}</code></td><td><strong>{{ run.test_id }}</strong></td><td><span class="status-chip {{ run.status }}">{{ run.status }}</span></td><td>{{ run.verdict|replace('_',' ')|title }}</td><td><code>{{ run.http_status or '—' }}</code></td><td><code>{{ run.target_url }}</code></td><td><time>{{ run.completed_at }}</time></td></tr>{% else %}<tr><td colspan="7" class="empty"><strong>No evidence records.</strong><span>Execute a test module to create the first record.</span></td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

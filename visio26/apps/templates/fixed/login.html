@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-panel">
+    <a class="wordmark" href="/"><span>S<i></i></span><span><strong>SENTINEL</strong><small>SECURED EMPLOYEE PORTAL</small></span></a>
+    <div class="auth-copy"><p class="eyebrow">Protected workspace / verified build</p><h1>Access<br><em>protected.</em></h1><p>Authenticated access for employees and administrators using database-backed roles and secure sessions.</p></div>
+  </section>
+  <section class="auth-form-panel">
+    <form class="auth-form" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="auth-form-head"><div><p class="eyebrow">Verified employee access</p><h2>Sign in securely</h2></div><span class="step">02</span></div>
+      {% if registered %}<div class="success-note">Account created. Sign in with your new credentials.</div>{% endif %}
+      {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+      <label>Username<input name="username" autocomplete="username" required placeholder="Enter username"></label>
+      <div class="password-row"><label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><button type="button" data-password-toggle>Show</button></div>
+      <button class="button primary" type="submit">Enter protected workspace <span>→</span></button>
+      <div class="demo-accounts"><p>DEMO ACCOUNTS / shared password</p><div><span>Employees</span><code>alice · ben · maya · leo</code></div><div><span>Administrator</span><code>admin</code></div><small>Password: <code>Sentinel123!</code></small></div>
+      <p class="register-prompt">Need an account? <a href="{{ url_for('register') }}">Register as employee <span>→</span></a></p>
+    </form>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}

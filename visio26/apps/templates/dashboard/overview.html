@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="topbar">
+  <div class="breadcrumb"><span>SENTINEL LAB</span><i>/</i><strong>Command center</strong></div>
+  <div class="top-actions">
+    <span class="system-status"><i></i>Systems operational</span>
+    <button class="button lime" data-run-all><span class="button-glyph">▶</span>Run assessment</button>
+  </div>
+</header>
+
+<section class="command-hero">
+  <div class="hero-main">
+    <p class="kicker"><span></span>Security validation suite</p>
+    <h1>Know exactly<br>where you <em>stand.</em></h1>
+    <p>Execute five evidence-led checks across the isolated vulnerable and hardened employee applications.</p>
+  </div>
+  <div class="hero-score" aria-label="Control index">
+    <div class="score-ring" style="--score: {{ ((counts.passed / 5) * 100)|round|int if counts.total else 0 }}">
+      <div><strong id="securityScore">{{ ((counts.passed / 5) * 100)|round|int if counts.total else 0 }}</strong><span>/100</span></div>
+    </div>
+    <span>Control index</span>
+  </div>
+  <div class="hero-telemetry">
+    <div><span>Target</span><strong>Localhost</strong></div>
+    <div><span>Datastore</span><strong>SQLite / XAMPP</strong></div>
+    <div><span>Latest scan</span><strong>{{ latest.completed_at[11:16] if latest else 'Awaiting run' }}</strong></div>
+  </div>
+</section>
+
+<section class="metrics" aria-label="Test summary">
+  <article><div class="metric-icon">#</div><div><p>Executions</p><strong data-counter="{{ counts.total }}">{{ counts.total }}</strong></div><small>Total records</small></article>
+  <article><div class="metric-icon warn">!</div><div><p>Detected</p><strong data-counter="{{ counts.detected }}">{{ counts.detected }}</strong></div><small>Validated findings</small></article>
+  <article><div class="metric-icon pass">✓</div><div><p>Passed</p><strong data-counter="{{ counts.passed }}">{{ counts.passed }}</strong></div><small>Fixes verified</small></article>
+  <article><div class="metric-icon fail">×</div><div><p>Review</p><strong data-counter="{{ counts.failed }}">{{ counts.failed }}</strong></div><small>Failed checks</small></article>
+</section>
+
+<section class="operations-grid">
+  <div class="assessment-panel">
+    <div class="section-heading">
+      <div><p>Assessment matrix</p><h2>Security checks</h2></div>
+      <a href="{{ url_for('modules') }}">Configure modules <span>→</span></a>
+    </div>
+    <div class="assessment-list">
+      {% for module in modules %}
+      <article>
+        <div class="check-code">{{ module.id }}</div>
+        <div class="check-status" aria-hidden="true"></div>
+        <div class="check-copy"><strong>{{ module.name }}</strong><small>{{ module.description }}</small></div>
+        <span class="risk {{ module.risk|lower }}">{{ module.risk }}</span>
+        <button class="run-button" data-run-test="{{ module.id }}" aria-label="Run {{ module.name }}"><span>Run</span><b>↗</b></button>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="activity-panel">
+    <div class="section-heading"><div><p>Live evidence</p><h2>Recent activity</h2></div><span class="pulse"></span></div>
+    <div class="activity-list">
+      {% for run in runs[:6] %}
+      <article><i class="status-dot {{ run.status }}"></i><div><strong>{{ run.test_id }} <span>/</span> {{ run.verdict|replace('_',' ')|title }}</strong><small>{{ run.detail }}</small></div><time>{{ run.completed_at[11:16] }}</time></article>
+      {% else %}
+      <div class="empty-state"><div class="empty-radar"><i></i></div><strong>No evidence yet</strong><p>Run an assessment to populate the archive.</p></div>
+      {% endfor %}
+    </div>
+    <a class="archive-link" href="{{ url_for('results') }}">Open evidence archive <span>→</span></a>
+  </aside>
+</section>
+{% endblock %}

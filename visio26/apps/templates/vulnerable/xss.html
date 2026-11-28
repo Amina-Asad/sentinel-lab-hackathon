@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">{% include "nav.html" %}<main class="workspace"><header class="workspace-header"><div><p class="eyebrow">Search reflection</p><h1>Reflected input</h1></div></header><form class="search-bar" method="get"><input name="q" placeholder="Enter a search term"><button class="button primary">Reflect</button></form><section class="panel reflection">Search result for: {{ payload }}</section></main></div>
+{% endblock %}

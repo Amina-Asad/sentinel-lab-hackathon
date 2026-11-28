@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">{% include "nav.html" %}<main class="workspace">
+<header class="workspace-header"><div><p class="eyebrow">People</p><h1>Employee directory</h1></div></header>
+<form class="search-bar" method="get"><input name="q" value="{{ query }}" placeholder="Search name or department" aria-label="Search employees"><button class="button primary" type="submit">Search</button></form>
+{% if database_error %}<div class="alert">Database error: {{ database_error }}</div>{% endif %}
+<section class="data-table"><table><thead><tr><th>Employee</th><th>Department</th><th>Title</th><th>Role</th></tr></thead><tbody>{% for person in employees %}<tr><td><a href="{{ url_for('profile', employee_id=person.id) }}"><strong>{{ person.full_name }}</strong><small>{{ person.email }}</small></a></td><td>{{ person.department }}</td><td>{{ person.title }}</td><td><span class="role-tag">{{ person.role }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty">No matching employees.</td></tr>{% endfor %}</tbody></table></section>
+</main></div>
+{% endblock %}

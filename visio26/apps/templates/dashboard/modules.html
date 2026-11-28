@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="topbar"><div class="breadcrumb"><span>LAB</span><i>/</i><strong>Test modules</strong></div><div class="top-actions"><button class="button lime" data-run-all>Run all tests <span>↗</span></button></div></header>
+<section class="page-heading"><p class="kicker">Assessment modules</p><h1>Five controlled<br><em>attack surfaces.</em></h1><p>Every check performs HTTP requests against both applications and stores response evidence.</p></section>
+<section class="module-cards">{% for module in modules %}<article class="test-card"><div class="test-card-top"><span>{{ module.id }}</span><em class="risk {{ module.risk|lower }}">{{ module.risk }}</em></div><h2>{{ module.name }}</h2><p>{{ module.description }}</p><dl><div><dt>Target</dt><dd><code>{{ module.target }}</code></dd></div><div><dt>Remediation</dt><dd>{{ module.remediation }}</dd></div></dl><button class="button primary run-button" data-run-test="{{ module.id }}">Run test <span>↗</span></button></article>{% endfor %}</section>
+{% endblock %}

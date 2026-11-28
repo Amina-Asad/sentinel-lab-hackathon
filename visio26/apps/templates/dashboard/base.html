@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}SENTINEL / Security Intelligence Lab{% endblock %}</title>
+  <meta name="theme-color" content="#101c17">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sentinel.css') }}">
+</head>
+<body>
+  <aside class="sentinel-sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('overview') }}" aria-label="Sentinel overview">
+      <span class="brand-mark"><i></i>S</span>
+      <span><strong>SENTINEL</strong><small>SECURITY OPERATIONS</small></span>
+    </a>
+    <div class="sidebar-label">Workspace</div>
+    <nav aria-label="Primary navigation">
+      <a class="{{ 'active' if request.endpoint == 'overview' }}" href="{{ url_for('overview') }}"><span class="nav-icon">⌂</span><span>Command center</span><em>01</em></a>
+      <a class="{{ 'active' if request.endpoint == 'modules' }}" href="{{ url_for('modules') }}"><span class="nav-icon">⌁</span><span>Test modules</span><em>02</em></a>
+      <a class="{{ 'active' if request.endpoint == 'results' }}" href="{{ url_for('results') }}"><span class="nav-icon">◫</span><span>Evidence archive</span><em>03</em></a>
+    </nav>
+    <div class="sidebar-label">Connected targets</div>
+    <div class="target-stack">
+      <a href="http://127.0.0.1:5000" target="_blank" rel="noopener"><i class="target-risk"></i><span>Vulnerable lab<small>:5000</small></span><b>↗</b></a>
+      <a href="http://127.0.0.1:5002" target="_blank" rel="noopener"><i class="target-safe"></i><span>Secured lab<small>:5002</small></span><b>↗</b></a>
+    </div>
+    <div class="side-footer">
+      <div class="environment"><i></i><span><strong>Environment healthy</strong><small>Loopback / SQLite</small></span></div>
+      <button class="icon-button" id="menuToggle" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+  </aside>
+  <main class="sentinel-main">
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><span></span><span></span></button>
+    {% block content %}{% endblock %}
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/sentinel.js') }}" defer></script>
+</body>
+</html>

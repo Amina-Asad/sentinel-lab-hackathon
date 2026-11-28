@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Employee access{% endblock %}
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-panel">
+    <a class="wordmark" href="/"><span>S<i></i></span><span><strong>SENTINEL</strong><small>VULNERABLE EMPLOYEE LAB</small></span></a>
+    <div class="auth-copy"><p class="eyebrow">Training environment / vulnerable build</p><h1>Enter the<br><em>lab.</em></h1><p>A controlled workspace for demonstrating and explaining real web application vulnerabilities.</p></div>
+  </section>
+  <section class="auth-form-panel">
+    <form class="auth-form" method="post">
+      <div class="auth-form-head"><div><p class="eyebrow">Employee access</p><h2>Welcome back</h2></div><span class="step">01</span></div>
+      {% if registered %}<div class="success-note">Account created. Sign in with your new credentials.</div>{% endif %}
+      {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+      <label>Username<input name="username" autocomplete="username" required placeholder="Enter username"></label>
+      <div class="password-row"><label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter password"></label><button type="button" data-password-toggle>Show</button></div>
+      <button class="button primary" type="submit">Enter workspace <span>→</span></button>
+      <div class="demo-accounts"><p>DEMO ACCOUNTS / shared password</p><div><span>Employees</span><code>alice · ben · maya · leo</code></div><div><span>Administrator</span><code>admin</code></div><small>Password: <code>Sentinel123!</code></small></div>
+      <p class="register-prompt">New to the lab? <a href="{{ url_for('register') }}">Create an employee account <span>→</span></a></p>
+    </form>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}
